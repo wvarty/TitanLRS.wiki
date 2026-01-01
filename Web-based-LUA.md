@@ -145,6 +145,8 @@ If a TX module is selected, two status indicators will be shown below the module
 
 The Network tab allows you to configure WiFi settings for the Backpack.
 
+![Network Tab](images/network-tab.png)
+
 #### Access Point SSID
 
 You can set a **custom SSID** for the Backpack's access point:
