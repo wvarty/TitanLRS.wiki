@@ -89,10 +89,10 @@ When you flash this firmware, the **Backpack Telemetry mode is automatically set
 
 After flashing, the Backpack creates a WiFi access point, or joins your home WiFi (if configured during flashing):
 
-| Setting | Value |
-|---------|-------|
-| **SSID** | `ExpressLRS TX Backpack XXXXXX` (where XXXXXX is unique to your bind phrase) |
-| **Password** | `expresslrs` |
+| Setting | Default Value |
+|---------|---------------|
+| **SSID** | `ExpressLRS TX Backpack XXXXXX` (customizable) |
+| **Password** | `expresslrs` (customizable) |
 | **Web URL** | `http://10.0.0.1` |
 
 If you configured Home WiFi credentials during flashing, the Backpack will connect to your home network instead. In this case, access the interface at:
@@ -109,15 +109,15 @@ The TitanLRS Backpack web interface includes several tabs:
 
 This is the primary interface for configuring your ELRS system, replacing the need for LUA scripts.
 
-![Parameters Tab](images/parameters-tab.png)
+![Parameters Tab](images/parameters-tab-v2.png)
 
 #### Scanning for Devices
 
-1. Click **Scan for Devices**
-2. Wait approximately 2 seconds for the scan to complete
-3. Available devices will appear in the left panel:
-   - **TX Module**: Your transmitter module
-   - **Receivers**: Any bound and connected receivers
+Device scanning happens **automatically when the page loads**. You will see "Scanning for devices..." briefly, then available devices will appear in the left panel:
+- **TX Module**: Your transmitter module
+- **Receivers**: Any bound and connected receivers
+
+To manually refresh the device list, click the **Reload** button in the top-right corner of the Devices panel.
 
 #### Navigating Parameters
 
@@ -145,22 +145,36 @@ If a TX module is selected, two status indicators will be shown below the module
 
 The Network tab allows you to configure WiFi settings for the Backpack.
 
-![Network Tab](images/network-tab.png)
+![Network Tab](images/network-tab-v2.png)
 
 #### Access Point SSID
 
 You can set a **custom SSID** for the Backpack's access point:
 
 1. Click the **Network** tab
-1. Enter your desired SSID in the **Access Point Configuration** section
-2. Click **Save SSID** to apply
-3. Next time you start the Backpack access point, it will now broadcast with your custom name (power cycle to test)
+2. Enter your desired SSID in the **Access Point Configuration** section
+3. Click **Save SSID** to apply
+4. Power cycle the module for changes to take effect
 
 To reset to the default SSID:
 1. Click the **Reset to Default** button below the SSID field
 2. The SSID will revert to `ExpressLRS TX Backpack XXXXXX`
 
 This is particularly useful when operating multiple modules - you can name each one based on the setup it's used with.
+
+#### Access Point Password
+
+You can set a **custom password** for the Backpack's WiFi access point:
+
+1. Click the **Network** tab
+2. Enter your desired password in the **Access Point Password** field (minimum 8 characters)
+3. Use the eye icon to show/hide the password while typing
+4. Click **Save Password** to apply
+5. Power cycle the module for changes to take effect
+
+To reset to the default password (`expresslrs`):
+1. Click the **Reset to Default** button below the password field
+2. Power cycle the module
 
 ---
 
@@ -195,7 +209,7 @@ Follow the flashing instructions above to install:
 
 1. Open a web browser and navigate to `http://10.0.0.1`
 2. Go to the **Parameters** tab
-3. Click **Scan for Devices**
+3. Wait for the automatic device scan to complete
 4. Select your TX module from the device list
 5. Navigate to verify or adjust these settings:
    - **Packet Rate**: Select your desired link speed
@@ -207,7 +221,7 @@ Follow the flashing instructions above to install:
 1. Ensure that your receiver is running v4.x of the ELRS firmware
 2. Power on the aircraft with the ELRS receiver
 3. Wait for the link to establish (Parameters tab should show "RX Connected" with green indicator)
-4. In the Backpack web interface, click **Scan for Devices** again
+4. In the Backpack web interface, click the **Reload** button to refresh the device list
 5. The receiver should now appear in the device list below the TX
 6. Select it to view and modify receiver parameters, such as RX power
 
@@ -250,9 +264,9 @@ If you need to adjust ELRS parameters:
 - Confirm `Link Mode` is set to `MAVLink`
 - Check Ardupilot settings
 
-### Custom SSID Not Applied
+### Custom SSID or Password Not Applied
 
-- After setting a custom SSID, the Backpack needs to be restarted before it will show the new SSID. Power cycle the module.
+- After setting a custom SSID or password, the Backpack needs to be restarted before changes take effect. Power cycle the module.
 
 ---
 
